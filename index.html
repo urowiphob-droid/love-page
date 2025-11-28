@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>เป็นแฟนกันไหมครับ❤</title>
+<style>
+  :root{--accent:#ff5b94;}
+  body{
+    margin:0;
+    font-family:system-ui,'Noto Sans Thai',sans-serif;
+    background:linear-gradient(135deg,#071126,#0f1724);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+  .card{
+    background:rgba(255,255,255,0.05);
+    padding:35px 40px;
+    border-radius:16px;
+    text-align:center;
+    max-width:400px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.45);
+    position:relative;
+  }
+  h1{margin-top:0;font-size:26px;}
+  .btn{
+    padding:10px 22px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin:0 12px;
+    transition:0.15s;
+  }
+  .yes{
+    background:var(--accent);
+    color:#200a1a;
+    transition:0.2s ease;
+  }
+  .yes:active{transform:scale(0.95);}
+  .no{
+    background:#333;
+    color:#eee;
+    position:absolute;
+    left:55%;
+    top:60%;
+    transform:translate(-50%,-50%);
+  }
+  #response{
+    margin-top:22px;
+    font-size:18px;
+    opacity:0;
+    transition:0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>ผึ้งจะเป็นแฟนโรได้ยังง❤️</h1>
+  
+  <button class="btn เป็น" id="yesBtn">Yes</button>
+  <button class="btn ไม่เป็น" id="noBtn">No</button>
+  
+  <div id="response"></div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const resp = document.getElementById("response");
+
+let yesScale = 1; // ขนาดเริ่มต้นของปุ่ม เป็น
+
+// เมื่อกด เป็น
+yesBtn.onclick = () => {
+  resp.textContent = "เย้ ผึ้งน่ารักที่สุดในโลกกก🥰💓";
+  resp.style.opacity = 1;
+};
+
+// ให้ปุ่ม ไม่เป็น หนี และทำให้ปุ่ม เป็น โตขึ้น
+document.addEventListener("mousemove", (e) => {
+  const rect = noBtn.getBoundingClientRect();
+  const distX = e.clientX - (rect.left + rect.width/2);
+  const distY = e.clientY - (rect.top + rect.height/2);
+  const dist = Math.sqrt(distX*distX + distY*distY);
+
+  const threshold = 120;
+
+  if(dist < threshold){
+    // โตขึ้นทีละนิด
+    yesScale += 0.05;
+    yesBtn.style.transform = scale(${yesScale});
+
+    // ไม่เป็น หนีออกไป
+    const angle = Math.atan2(distY, distX);
+    const moveX = Math.cos(angle) * -150;
+    const moveY = Math.sin(angle) * -150;
+
+    let newX = rect.left + moveX;
+    let newY = rect.top + moveY;
+
+    // ไม่ให้หลุดจอ
+    newX = Math.min(window.innerWidth - rect.width, Math.max(0, newX));
+    newY = Math.min(window.innerHeight - rect.height, Math.max(0, newY));
+
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+  }
+});
+</script>
+
+</body>
+</html>
